@@ -243,9 +243,15 @@
   max-width: 28rem;
 }
 
-/* The first section's name stays at the very bottom edge: nothing there sits under the centred dock. */
+/* The first section's name stays at the bottom edge. The touch layout keeps the portrait at the top and
+   pushes only the name down; the fixed dock needs a little room. The stepped desktop layout below restores
+   the name to the very bottom edge, where nothing sits under the centred dock. */
 .slideHero {
-  padding-bottom: var(--pad);
+  padding-bottom: calc(var(--pad) + var(--dock) + 8px);
+}
+
+.slideHero .copy {
+  margin-top: auto;
 }
 
 /* ---------- stepped desktop layout ---------- */
@@ -267,6 +273,10 @@
 
   .slide.slideHero {
     padding-bottom: var(--pad);
+  }
+
+  .slide.slideHero .copy {
+    margin-top: 0;
   }
 
   /* Opacity, not visibility: a hidden section must still be snapshot-able for the water (see water/snapshot.ts).
