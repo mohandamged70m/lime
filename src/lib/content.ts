@@ -63,9 +63,14 @@ export async function getContent(client: EntriesClient = defaultClient()): Promi
 
 function defaultClient(): EntriesClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Publishable keys are the recommended public key for client-side code.
+  // The legacy anon key stays as a fallback for older local Supabase setups.
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) {
-    throw new ContentError("NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY must be set (see .env.example)");
+    throw new ContentError(
+      "NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY must be set (see .env.example)",
+    );
   }
   return createClient(url, key) as unknown as EntriesClient;
 }
