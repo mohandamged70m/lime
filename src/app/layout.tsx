@@ -9,7 +9,7 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Mohand's Portfolio | Software Engineer",
   description: "Developer portfolio.",
 };
 
