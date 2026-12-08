@@ -14,6 +14,7 @@ import { Dock } from "./Dock";
 import { Loader } from "./loader/Loader";
 import { loaderCanvas } from "./loader/snapshot";
 import { GithubGraph } from "./sections/GithubGraph";
+import { Projects } from "./sections/Projects";
 import { Stack } from "./sections/Stack";
 import { Testimonials } from "./sections/Testimonials";
 import styles from "./deck.module.css";
@@ -37,8 +38,16 @@ type SlideDef = {
   body: ReactNode;
 };
 
+/** The sections never change; the navigator can start before the slides that render them. */
+const SLIDE_IDS = ["about", "stack", "projects", "testimonials", "github"] as const;
+
 export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: string | null }) {
   const { about } = content;
+
+  // Until the site has loaded, the loader covers it and nothing can be scrolled or focused.
+  const [boot, setBoot] = useState<Boot>("loading");
+  const nav = useSectionNavigator(SLIDE_IDS, boot !== "done");
+  const { index, direction, from, transitionId, stepped, transitioning, endTransition, goTo, setActive, setInterruptible } = nav;
 
   const slides = useMemo<SlideDef[]>(
     () => [
@@ -58,7 +67,7 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
         id: "projects",
         nav: "Projects",
         title: ["Projects"],
-        body: null,
+        body: <Projects projects={content.projects} contained={stepped} />,
       },
       {
         id: "testimonials",
@@ -73,18 +82,13 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
         body: <GithubGraph />,
       },
     ],
-    [about, content],
+    [about, content, stepped],
   );
 
-  const ids = useMemo(() => slides.map((s) => s.id), [slides]);
-  // Until the site has loaded, the loader covers it and nothing can be scrolled or focused.
-  const [boot, setBoot] = useState<Boot>("loading");
   const [leaving, setLeaving] = useState(false);
   // Where the boot has got to, readable from the effect that drives it (its own state changes re-run it).
   const bootPhase = useRef<Boot>("loading");
   const deckEl = useRef<HTMLDivElement>(null);
-  const nav = useSectionNavigator(ids, boot !== "done");
-  const { index, direction, from, transitionId, stepped, transitioning, endTransition, goTo, setActive, setInterruptible } = nav;
 
   // The slide on screen. During a transition it stays on the outgoing slide until that slide has blurred out.
   const [swappedId, setSwappedId] = useState(-1);
@@ -400,7 +404,7 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
             <div className={styles.portrait}>
               {portraitSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={portraitSrc} alt={`Portrait of ${about.name}`} />
+                <img src={portraitSrc} alt={`Portrait of ${about.name}`} width={817} height={1379} />
               ) : (
                 <div className={styles.portraitStub} role="img" aria-label="Portrait placeholder">
                   <span>Portrait placeholder</span>
@@ -408,7 +412,9 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
               )}
             </div>
           ) : null}
-          <div className={styles.content}>{s.body}</div>
+          <div className={s.id === "projects" ? `${styles.content} ${styles.projectContent}` : styles.content}>
+            {s.body}
+          </div>
           <div className={s.id === "about" ? styles.copy : `${styles.copy} ${styles.copyTop}`}>
             <h1 data-reveal className={styles.title}>
               {s.title.map((line) => (

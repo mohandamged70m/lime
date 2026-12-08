@@ -12,7 +12,7 @@ export type Row = {
 type Flagged = { sample: boolean };
 export type About = Flagged & { name: string; role: string; intro: string; bio: string };
 export type StackGroup = Flagged & { group: string; items: string[] };
-export type Project = Flagged & { title: string; summary: string; year: string; tags: string[] };
+export type Project = Flagged & { title: string; summary: string; year: string; tags: string[]; image?: string };
 export type Testimonial = Flagged & { quote: string; author: string; role: string };
 
 export type Content = {

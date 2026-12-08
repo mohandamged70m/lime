@@ -99,6 +99,7 @@
   font-weight: 800;
   line-height: 0.84;
   letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 
 /* ---------- shared bits ---------- */
@@ -340,6 +341,11 @@
     flex: 1;
     min-height: 0;
     width: min(54vw, 820px);
+  }
+
+  .projectContent {
+    align-self: center;
+    width: min(78vw, 1180px);
   }
 
   .stackGrid {
