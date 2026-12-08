@@ -254,6 +254,46 @@
   margin-top: auto;
 }
 
+/* Touch layout: the portrait fills the hero and the name sits on top of it. The fade keeps the name readable
+   where it crosses the photograph, without changing the type or the page colours. */
+@media (pointer: coarse), (pointer: none), (max-width: 1023px) {
+  .slideHero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slideHero .portrait {
+    position: absolute;
+    inset: 0;
+    order: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slideHero .portrait img {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .slideHero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 88%, transparent) 24%,
+      transparent 62%
+    );
+    pointer-events: none;
+  }
+
+  .slideHero .copy {
+    z-index: 2;
+  }
+}
+
 /* ---------- stepped desktop layout ---------- */
 
 @media (pointer: fine) and (min-width: 1024px) {
