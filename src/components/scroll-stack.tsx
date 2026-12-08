@@ -185,6 +185,7 @@ export default function ScrollStack({
 
   if (items.length === 0) return <div className={`relative w-full ${className}`} />;
 
+  // On page-scrolling layouts, sticky cards can paint past the stack because their negative margins shorten its flow box.
   return (
     <div
       ref={root}
@@ -194,7 +195,7 @@ export default function ScrollStack({
       tabIndex={contained ? 0 : undefined}
       role={contained ? "region" : undefined}
       aria-label={contained ? "Project cards, scroll to browse" : undefined}
-      className={`relative isolate [perspective:1200px] ${fullBleed ? "w-[calc(100vw-2*var(--pad))] shrink-0" : "w-full"} ${contained ? "h-full overflow-x-hidden overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""} ${className}`}
+      className={`relative isolate [perspective:1200px] ${fullBleed ? "w-[calc(100vw-2*var(--pad))] shrink-0" : "w-full"} ${contained ? "h-full overflow-x-hidden overflow-y-auto [overscroll-behavior:contain] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "overflow-clip"} ${className}`}
     >
       {items.map((item, i) => (
         <Fragment key={i}>
@@ -223,8 +224,13 @@ export default function ScrollStack({
                   theme === "accent"
                     ? "radial-gradient(ellipse 82% 96% at 50% 112%, color-mix(in srgb, var(--accent) 30%, #f5f6eb) 0%, color-mix(in srgb, var(--accent) 14%, #f1f3e7) 48%, #f5f6eb 82%)"
                     : undefined,
-                // Take the card's own height out of flow: the spacer below provides the scroll distance.
-                marginBottom: contained ? "calc(-1 * max(58svh, 400px))" : "calc(-1 * max(58svh, 440px))",
+                // Keep the final page-scrolling card in flow so its sticky box cannot extend into the next section.
+                marginBottom:
+                  !contained && i === items.length - 1
+                    ? 0
+                    : contained
+                      ? "calc(-1 * max(58svh, 400px))"
+                      : "calc(-1 * max(58svh, 440px))",
               } as CSSProperties
             }
           >
