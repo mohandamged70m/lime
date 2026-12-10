@@ -4,7 +4,7 @@ import type { Project } from "@/lib/content";
 /** The real Projects slide: database projects rendered as a scroll-linked stack of cards. */
 export function Projects({ projects, contained = false }: { projects: Project[]; contained?: boolean }) {
   const items = projects.map((project) => (
-    <article key={project.title} className="grid h-full grid-rows-[auto_1fr] text-[#0c0a09]">
+    <article key={project.title} dir="ltr" className="grid h-full grid-rows-[auto_1fr] text-left text-[#0c0a09]">
       <header className="z-20 flex items-start justify-between gap-6 border-b border-[#0c0a09]/15 pb-4 pr-20">
         <p className="m-0 text-lg font-semibold tracking-[-0.02em] text-[#0c0a09]/75">
           {project.tags[0] || "Selected work"}
@@ -32,17 +32,17 @@ export function Projects({ projects, contained = false }: { projects: Project[];
           )}
         </div>
 
-        <div className="flex min-h-0 flex-col justify-between text-right">
+        <div className="flex min-h-0 flex-col justify-between text-left">
           <div>
-            <h2 className="ml-auto m-0 max-w-[11ch] text-[clamp(2.5rem,4.2vw,4.6rem)] font-bold leading-[0.92] tracking-[-0.045em]">
+            <h2 className="mr-auto m-0 max-w-[11ch] text-[clamp(2.5rem,4.2vw,4.6rem)] font-bold leading-[0.92] tracking-[-0.045em]">
               {project.title}
             </h2>
-            <p className="ml-auto mt-4 max-w-[34rem] text-[clamp(0.95rem,1.15vw,1.12rem)] leading-[1.55] text-[#0c0a09]/65">
+            <p className="mr-auto mt-4 max-w-[34rem] text-[clamp(0.95rem,1.15vw,1.12rem)] leading-[1.55] text-[#0c0a09]/65">
               {project.summary}
             </p>
           </div>
 
-          <ul className="m-0 flex flex-wrap justify-end gap-2 pt-4" aria-label="Technologies">
+          <ul className="m-0 flex flex-wrap justify-start gap-2 pt-4" aria-label="Technologies">
             {project.tags.map((tag) => (
               <li
                 key={tag}
