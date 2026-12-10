@@ -30,6 +30,8 @@ export type ScrollStackProps = {
   rotateXStep?: number;
   /** Render the big faint index in the top-right of every card. Default true. */
   showIndex?: boolean;
+  /** Which side the big index sits on. Default `right`. */
+  indexSide?: "left" | "right";
   /** Scroll inside this component instead of the page (for fixed, stepped section layouts). */
   contained?: boolean;
   /** Fill the section width (minus its padding) with square-cornered cards instead of rounded ones. */
@@ -48,6 +50,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
  * - dimStep: how quickly covered cards darken; capped at 0.6 so content stays readable.
  * - rotateXStep: 0 by default; a small value (1-3) adds a subtle 3D tip if wanted.
  * - showIndex: turn off the giant number, or supply your own inside `items`.
+ * - indexSide: park the giant number on the left instead of the right (e.g. for LTR cards with the tag on the right).
  *
  * Math: coverage[i] goes 0 -> 1 as card i+1 moves from a viewport below up to card i's pin line.
  * Adding the coverage of every card in front of i gives its continuous depth d (= activeIndex - i).
@@ -64,6 +67,7 @@ export default function ScrollStack({
   dimStep = 0.15,
   rotateXStep = 0,
   showIndex = true,
+  indexSide = "right",
   contained = false,
   fullBleed = false,
   theme = "dark",
@@ -237,9 +241,9 @@ export default function ScrollStack({
             {showIndex ? (
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute right-6 top-0 select-none text-[5rem] font-bold leading-none tracking-tight sm:right-8 sm:text-[9.5rem] ${
-                  theme === "accent" ? "text-[#0c0a09]/[0.10]" : "text-white/[0.14]"
-                }`}
+                className={`pointer-events-none absolute top-0 select-none text-[5rem] font-bold leading-none tracking-tight sm:text-[9.5rem] ${
+                  indexSide === "left" ? "left-6 sm:left-8" : "right-6 sm:right-8"
+                } ${theme === "accent" ? "text-[#0c0a09]/[0.10]" : "text-white/[0.14]"}`}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
