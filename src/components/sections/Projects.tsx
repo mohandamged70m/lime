@@ -4,19 +4,8 @@ import type { Project } from "@/lib/content";
 /** The real Projects slide: database projects rendered as a scroll-linked stack of cards. */
 export function Projects({ projects, contained = false }: { projects: Project[]; contained?: boolean }) {
   const items = projects.map((project) => (
-    <article key={project.title} dir="ltr" className="grid h-full grid-rows-[auto_1fr] text-left text-[#0c0a09]">
-      <header className="z-20 flex items-start justify-end gap-6 border-b border-[#0c0a09]/15 pb-4">
-        <p className="m-0 text-lg font-semibold tracking-[-0.02em] text-[#0c0a09]/75">
-          {project.tags[0] || "Selected work"}
-        </p>
-        {project.sample ? (
-          <span className="rounded-full border border-[#0c0a09]/25 px-2.5 py-1 text-xs font-semibold text-[#0c0a09]/65">
-            Sample
-          </span>
-        ) : null}
-      </header>
-
-      <div className="grid min-h-0 grid-cols-[minmax(0,1fr)_42%] items-center gap-8 pt-5 max-md:grid-cols-1 max-md:grid-rows-[auto_minmax(0,1fr)] max-md:gap-4">
+    <article key={project.title} dir="ltr" className="grid h-full text-left text-[#0c0a09]">
+      <div className="grid min-h-0 grid-cols-[minmax(0,1fr)_42%] items-center gap-8 max-md:grid-cols-1 max-md:grid-rows-[auto_minmax(0,1fr)] max-md:gap-4">
         <div className="flex min-h-0 flex-col justify-between text-left">
           <div>
             <h2 className="mr-auto m-0 max-w-[11ch] text-[clamp(2.5rem,4.2vw,4.6rem)] font-bold leading-[0.92] tracking-[-0.045em]">

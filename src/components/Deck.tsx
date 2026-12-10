@@ -40,6 +40,7 @@ type SlideDef = {
 
 /** The sections never change; the navigator can start before the slides that render them. */
 const SLIDE_IDS = ["about", "stack", "projects", "testimonials", "github"] as const;
+const PROJECTS_INDEX = SLIDE_IDS.indexOf("projects");
 
 export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: string | null }) {
   const { about } = content;
@@ -373,6 +374,15 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
     slideEls.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, [stepped, setActive]);
+
+  // Each visit to Projects starts at the first card coming down (the last coming up), so the cards always have to be
+  // scrolled through before the section lets go - wherever on the section the visitor puts the pointer.
+  useEffect(() => {
+    if (!stepped || index !== PROJECTS_INDEX) return;
+    const stack = slideEls.current[PROJECTS_INDEX]?.querySelector<HTMLElement>("[data-scroll-stack]");
+    if (!stack) return;
+    stack.scrollTop = direction === 1 ? 0 : stack.scrollHeight - stack.clientHeight;
+  }, [stepped, index, direction]);
 
   useScrollReveal(deckEl, !stepped && boot === "done");
 

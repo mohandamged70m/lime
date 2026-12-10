@@ -1,4 +1,4 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useSectionNavigator } from "./useSectionNavigator";
 
@@ -26,6 +26,7 @@ function key(k: string) {
 }
 
 beforeEach(() => {
+  cleanup(); // no Vitest globals here, so Testing Library's automatic afterEach cleanup is not registered
   window.location.hash = "";
   window.history.replaceState(null, "", "/");
 });
@@ -157,5 +158,31 @@ describe("useSectionNavigator", () => {
     const { result } = renderHook(() => useSectionNavigator(ids));
     act(() => result.current.setActive(0));
     expect(result.current.index).toBe(2);
+  });
+
+  it("spends the wheel on the active card stack before stepping the section", () => {
+    stubMedia(true);
+    window.history.replaceState(null, "", "/#projects");
+    const section = document.createElement("section");
+    section.setAttribute("data-active", "true");
+    const stack = document.createElement("div");
+    stack.setAttribute("data-scroll-stack", "");
+    Object.defineProperties(stack, {
+      scrollHeight: { value: 1000, configurable: true },
+      clientHeight: { value: 400, configurable: true },
+    });
+    section.append(stack);
+    document.body.append(section);
+    try {
+      const { result } = renderHook(() => useSectionNavigator(ids));
+      wheel(300); // a flick over the title, not over the cards
+      expect(stack.scrollTop).toBe(300);
+      expect(result.current.index).toBe(2);
+      stack.scrollTop = 600; // the cards are done
+      wheel(300);
+      expect(result.current.index).toBe(3);
+    } finally {
+      section.remove();
+    }
   });
 });
