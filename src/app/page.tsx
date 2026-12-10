@@ -3,12 +3,15 @@ import path from "node:path";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Deck } from "@/components/Deck";
+import { ErrorScreen } from "@/components/errors/ErrorScreen";
 import { ContentError, getContent } from "@/lib/content";
+import { ERRORS } from "@/lib/errors";
 
 export default function Home() {
   return (
     <main>
-      <Suspense fallback={<p role="status" style={{ padding: "var(--pad)" }}>Loading</p>}>
+      {/* Nothing while the content streams in: the page colour alone, then the hand-written loader. */}
+      <Suspense fallback={null}>
         <Portfolio />
       </Suspense>
     </main>
@@ -23,16 +26,11 @@ async function Portfolio() {
   try {
     content = await getContent();
   } catch (e) {
+    // Visitors get the designed page; the cause and the fix are for the developer's own screen only.
     const message = e instanceof ContentError ? e.message : "Unexpected error while loading content";
-    return (
-      <div style={{ padding: "var(--pad)" }} role="alert">
-        <h1>Content is unavailable</h1>
-        <p>{message}</p>
-        <p>
-          Start the local database with <code>npx supabase start</code> and reload.
-        </p>
-      </div>
-    );
+    const detail =
+      process.env.NODE_ENV === "development" ? `${message}. Start the local database with "npx supabase start" and reload.` : undefined;
+    return <ErrorScreen info={ERRORS[503]} detail={detail} />;
   }
 
   // A real portrait at public/portrait.webp replaces the visible placeholder automatically.
