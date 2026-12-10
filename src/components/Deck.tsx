@@ -375,14 +375,13 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
     return () => io.disconnect();
   }, [stepped, setActive]);
 
-  // Each visit to Projects starts at the first card coming down (the last coming up), so the cards always have to be
-  // scrolled through before the section lets go - wherever on the section the visitor puts the pointer.
+  // Every visit to Projects starts at the first card, including when coming back from the next section, so the
+  // cards always have to be scrolled through before the section lets go - wherever the pointer is.
   useEffect(() => {
     if (!stepped || index !== PROJECTS_INDEX) return;
     const stack = slideEls.current[PROJECTS_INDEX]?.querySelector<HTMLElement>("[data-scroll-stack]");
-    if (!stack) return;
-    stack.scrollTop = direction === 1 ? 0 : stack.scrollHeight - stack.clientHeight;
-  }, [stepped, index, direction]);
+    if (stack) stack.scrollTop = 0;
+  }, [stepped, index]);
 
   useScrollReveal(deckEl, !stepped && boot === "done");
 
