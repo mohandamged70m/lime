@@ -42,7 +42,7 @@ export function GithubGraph() {
   if (state.status === "loading") {
     return (
       <p data-reveal className={styles.label} role="status">
-        Loading commit activity
+        Loading commit activity…
       </p>
     );
   }

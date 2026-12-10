@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { interTight } from "./fonts";
+import { interTight, spaceGrotesk } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,10 +7,18 @@ export const metadata: Metadata = {
   description: "Developer portfolio.",
 };
 
+export const viewport = { themeColor: "#ebeee0" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={interTight.variable}>
-      <body>{children}</body>
+    <html lang="en" className={`${interTight.variable} ${spaceGrotesk.variable}`}>
+      {/* Browser extensions (e.g. Grammarly) add data-* attributes to <body> before hydration. */}
+      <body suppressHydrationWarning>
+        <a className="skipLink" href="#main">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

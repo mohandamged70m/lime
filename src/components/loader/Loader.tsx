@@ -10,7 +10,7 @@ import styles from "./loader.module.css";
 export function Loader({ leaving }: { leaving: boolean }) {
   const { x, y, w, h } = LOADING_BOX;
   return (
-    <div className={styles.loader} data-loader data-leaving={leaving} role="status" aria-label="Loading">
+    <div className={styles.loader} data-loader data-leaving={leaving} role="status" aria-label="Loading…">
       <noscript>
         <style>{"[data-loader]{display:none}"}</style>
       </noscript>

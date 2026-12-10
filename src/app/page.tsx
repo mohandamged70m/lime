@@ -9,7 +9,7 @@ import { ERRORS } from "@/lib/errors";
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       {/* Nothing while the content streams in: the page colour alone, then the hand-written loader. */}
       <Suspense fallback={null}>
         <Portfolio />

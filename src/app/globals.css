@@ -68,3 +68,27 @@ a {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
+
+/* Keyboard users can bypass the dock and land on the content. Hidden until focused. */
+.skipLink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateY(-160%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
