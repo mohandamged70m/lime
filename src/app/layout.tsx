@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Mohand's Portfolio | Software Engineer",
   description: "Developer portfolio.",
+  manifest: "/site.webmanifest",
 };
 
 export const viewport = { themeColor: "#ebeee0" };
