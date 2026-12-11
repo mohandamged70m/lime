@@ -6,7 +6,7 @@ export function Projects({ projects, contained = false }: { projects: Project[];
   const items = projects.map((project) => (
     <article key={project.title} dir="ltr" className="grid h-full text-left text-[#0c0a09]">
       <div className="grid min-h-0 grid-cols-[minmax(0,1fr)_42%] items-center gap-8 max-md:grid-cols-1 max-md:grid-rows-[auto_minmax(0,1fr)] max-md:gap-4">
-        <div className="flex min-h-0 flex-col justify-between text-left max-md:justify-start max-md:pt-10">
+        <div className="flex min-h-0 flex-col justify-between text-left max-md:justify-start max-md:pt-14">
           <div>
             <h2 className="mr-auto m-0 max-w-[11ch] text-[clamp(2.5rem,4.2vw,4.6rem)] font-bold leading-[0.92] tracking-[-0.045em]">
               {project.title}
@@ -28,7 +28,7 @@ export function Projects({ projects, contained = false }: { projects: Project[];
           </ul>
         </div>
 
-        <div className="relative flex min-h-0 aspect-[4/3] w-full max-h-[300px] self-center flex-col overflow-hidden rounded-[14px] border border-[#0c0a09]/15 bg-[#e8ecd9] shadow-[0_18px_38px_-24px_rgba(12,10,9,0.2)] max-md:aspect-auto max-md:h-full max-md:max-h-none max-md:min-h-[180px] max-md:self-stretch">
+        <div className="relative flex min-h-0 aspect-[4/3] w-full max-h-[300px] self-center flex-col overflow-hidden rounded-[14px] border border-[#0c0a09]/15 bg-[#e8ecd9] shadow-[0_18px_38px_-24px_rgba(12,10,9,0.2)] max-md:aspect-auto max-md:h-full max-md:max-h-none max-md:min-h-[150px] max-md:self-stretch">
           {project.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

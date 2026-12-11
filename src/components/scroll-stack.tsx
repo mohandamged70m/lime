@@ -241,7 +241,7 @@ export default function ScrollStack({
             {showIndex ? (
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-0 select-none text-[5rem] font-bold leading-none tracking-tight sm:text-[9.5rem] ${
+                className={`pointer-events-none absolute top-0 select-none text-[5rem] font-bold leading-none tracking-tight md:text-[9.5rem] ${
                   indexSide === "left" ? "left-6 sm:left-8" : "right-6 sm:right-8"
                 } ${theme === "accent" ? "text-[#0c0a09]/[0.10]" : "text-white/[0.14]"}`}
               >
