@@ -438,7 +438,11 @@ export function Deck({
             {s.body}
           </div>
           <div className={s.id === "about" ? styles.copy : `${styles.copy} ${styles.copyTop}`}>
-            <h1 data-reveal className={styles.title}>
+            <h1
+              data-reveal
+              className={styles.title}
+              style={locale === "ar" && arTitleScale(s.title) < 1 ? { fontSize: `calc(var(--title) * ${arTitleScale(s.title)})` } : undefined}
+            >
               {s.title.map((line) => (
                 <span key={line}>{line}</span>
               ))}
@@ -456,4 +460,17 @@ export function Deck({
 
 function reducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * How much a long Arabic title shrinks to fit the line. Connected Arabic glyphs run wider per letter than
+ * Latin, so at the English title size the longest words (`المساهمات`, `المشاريع`) ran past both edges on a
+ * phone and were clipped. Short lines (the hero name) keep the full size.
+ */
+function arTitleScale(lines: string[]): number {
+  const longest = Math.max(0, ...lines.map((line) => [...line].length));
+  if (longest >= 9) return 0.62;
+  if (longest === 8) return 0.72;
+  if (longest === 7) return 0.82;
+  return 1;
 }
