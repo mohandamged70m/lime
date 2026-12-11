@@ -331,7 +331,8 @@
     position: absolute;
     order: 0;
     top: clamp(72px, 9vh, 120px);
-    right: var(--pad);
+    /* Logical, so the portrait mirrors to the other side on `/ar` instead of staying under the title. */
+    inset-inline-end: var(--pad);
     bottom: 0;
     width: min(38vw, 620px);
     height: auto;
@@ -363,5 +364,24 @@
   .quotes blockquote {
     font-size: clamp(17px, 1.6vw, 25px);
   }
+}
+
+/* ---------- Arabic (`/ar`) ----------
+   Letter-spacing must go: it breaks the joins between Arabic letters. Uppercase transforms are meaningless
+   in Arabic and are dropped with it. The title's tight 0.84 line-height and synthetic 800 weight are cut
+   down for Lemonada's taller glyphs (its heaviest cut is 700). */
+.deck[data-locale="ar"] .title {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: normal;
+}
+
+.deck[data-locale="ar"] .label,
+.deck[data-locale="ar"] .sampleTag,
+.deck[data-locale="ar"] .portraitStub,
+.deck[data-locale="ar"] .stackGroup li,
+.deck[data-locale="ar"] .quotes blockquote {
+  letter-spacing: normal;
+  text-transform: none;
 }
 

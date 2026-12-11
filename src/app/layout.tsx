@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SkipLink } from "@/components/SkipLink";
 import { interTight, spaceGrotesk } from "./fonts";
 import "./globals.css";
 
@@ -15,9 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${interTight.variable} ${spaceGrotesk.variable}`}>
       {/* Browser extensions (e.g. Grammarly) add data-* attributes to <body> before hydration. */}
       <body suppressHydrationWarning>
-        <a className="skipLink" href="#main">
-          Skip to content
-        </a>
+        <SkipLink />
         {children}
       </body>
     </html>

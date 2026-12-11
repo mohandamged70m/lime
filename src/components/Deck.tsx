@@ -9,6 +9,7 @@ import { edgeOrigin } from "@/water/origin";
 import { createWater, type Water } from "@/water/sim";
 import { createSnapshotCache, viewportSize, type SnapshotCache } from "@/water/snapshot";
 import type { Content } from "@/lib/content";
+import { UI, type Locale } from "@/lib/i18n";
 import { useSectionNavigator } from "@/hooks/useSectionNavigator";
 import { Dock } from "./Dock";
 import { Loader } from "./loader/Loader";
@@ -42,8 +43,18 @@ type SlideDef = {
 const SLIDE_IDS = ["about", "stack", "projects", "testimonials", "github"] as const;
 const PROJECTS_INDEX = SLIDE_IDS.indexOf("projects");
 
-export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: string | null }) {
+export function Deck({
+  content,
+  portraitSrc,
+  locale = "en",
+}: {
+  content: Content;
+  portraitSrc: string | null;
+  /** Which language's chrome (nav, titles, loader) to speak; the content itself arrives already localized. */
+  locale?: Locale;
+}) {
   const { about } = content;
+  const t = UI[locale];
 
   // Until the site has loaded, the loader covers it and nothing can be scrolled or focused.
   const [boot, setBoot] = useState<Boot>("loading");
@@ -54,36 +65,37 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
     () => [
       {
         id: "about",
-        nav: "About",
+        nav: t.nav.about,
         title: about.name.split(/\s+/),
         body: null,
       },
       {
         id: "stack",
-        nav: "Stack",
-        title: ["Stack"],
+        nav: t.nav.stack,
+        title: [t.nav.stack],
         body: <Stack groups={content.stack} />,
       },
       {
         id: "projects",
-        nav: "Projects",
-        title: ["Projects"],
-        body: <Projects projects={content.projects} contained={stepped} />,
+        nav: t.nav.projects,
+        title: [t.nav.projects],
+        body: <Projects projects={content.projects} contained={stepped} locale={locale} />,
       },
       {
         id: "testimonials",
-        nav: "Clients",
-        title: ["Clients"],
+        nav: t.nav.testimonials,
+        title: [t.nav.testimonials],
         body: <Testimonials items={content.testimonials} />,
       },
       {
         id: "github",
-        nav: "Commits",
-        title: ["Commits"],
-        body: <GithubGraph />,
+        nav: t.nav.github,
+        title: [t.nav.github],
+        body: <GithubGraph locale={locale} />,
       },
     ],
-    [about, content, stepped],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `t` is `UI[locale]`, a stable module object.
+    [about, content, stepped, locale],
   );
 
   const [leaving, setLeaving] = useState(false);
@@ -211,7 +223,7 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
       if (!incoming) return false;
       try {
         water.current ??= createWater(canvas);
-        const outgoing = loaderCanvas(size);
+        const outgoing = loaderCanvas(size, locale === "ar" ? t.loaderWord : undefined);
         canvas.hidden = false;
         waterBusy.current = true;
         const run = water.current.run(outgoing, incoming, { x: 0.5, y: 0.5, axis: "h" }, DROP_MS, { half: 0, bounce: false });
@@ -386,8 +398,9 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
   useScrollReveal(deckEl, !stepped && boot === "done");
 
   return (
-    <div ref={deckEl} className={styles.deck} data-boot={boot}>
+    <div ref={deckEl} className={styles.deck} data-boot={boot} data-locale={locale}>
       <Dock
+        label={t.dockLabel}
         items={slides.map((s) => ({ id: s.id, label: s.nav }))}
         current={index}
         onGo={(i, e) => {
@@ -413,10 +426,10 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
             <div className={styles.portrait}>
               {portraitSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={portraitSrc} alt={`Portrait of ${about.name}`} width={817} height={1379} />
+                <img src={portraitSrc} alt={t.portraitAlt(about.name)} width={817} height={1379} />
               ) : (
-                <div className={styles.portraitStub} role="img" aria-label="Portrait placeholder">
-                  <span>Portrait placeholder</span>
+                <div className={styles.portraitStub} role="img" aria-label={t.portraitPlaceholder}>
+                  <span>{t.portraitPlaceholder}</span>
                 </div>
               )}
             </div>
@@ -434,7 +447,7 @@ export function Deck({ content, portraitSrc }: { content: Content; portraitSrc: 
         </section>
       ))}
 
-      {boot === "loading" ? <Loader leaving={leaving} /> : null}
+      {boot === "loading" ? <Loader leaving={leaving} locale={locale} /> : null}
 
       {stepped && waterOk ? <canvas ref={waterCanvas} data-water hidden className={styles.water} aria-hidden="true" /> : null}
     </div>
